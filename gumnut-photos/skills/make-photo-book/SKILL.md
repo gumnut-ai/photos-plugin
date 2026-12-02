@@ -22,12 +22,31 @@ frames with the choose-best-photos skill. This skill covers what a book adds.
   both, or neither), so do not print full names unless the user asks.
 - **What counts as the event.** Ask whether travel to and from belongs. Users
   often want it in the album but not in the book.
-- **Late copies of photos.** Photos forwarded through messaging apps usually
-  lose their capture time and are dated when they arrived. Some land a day or
-  more after the event and fall outside a tight date window. Widen the window,
-  treat a date in the file name as the latest possible capture date, and place
-  each one by matching people, clothes, and scenery against the user's own
-  photos (`search_assets` with `asset_id` finds look-alikes).
+
+## Fill in what the event's photos are missing
+
+A book places photos by time, scene, and people, so photos without that
+information end up in the wrong chapter or nowhere at all. Photos shared by
+other guests are the usual gap: messaging apps, screenshots, and some
+exports remove the capture time and location, and the library then dates the
+photo by when it arrived. Some of these land after the event and fall
+outside a tight date window.
+
+- **Find them.** Widen the date window well past the event, and look for
+  photos with no camera details or location, file names from messaging apps,
+  or capture times that sit on midnight or match the upload time.
+- **Place them by what they share with the user's own photos.** The same
+  people, clothes, and scenery are strong evidence of when and where a photo
+  was taken. `search_assets` with `asset_id` finds look-alikes. A date in the
+  file name is usually when the photo was received, so treat it as the
+  latest possible capture date, not the capture date.
+- **Write back what you can support, and say how sure you are.** Set capture
+  time and location with `bulk_update_assets` when the evidence is good, and
+  name the faces of people you can identify (see the tidy-people-and-faces
+  skill). Tell the user which values are estimates. Never overwrite a value
+  that came from the camera.
+- **Ask before writing.** Changing dates, places, or names changes the
+  library, not just the book, so confirm the scope of what to change.
 
 ## Shape the chapters around what happened
 
