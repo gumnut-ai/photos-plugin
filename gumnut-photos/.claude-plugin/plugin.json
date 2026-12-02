@@ -1,7 +1,7 @@
 {
   "name": "gumnut-photos",
   "displayName": "Gumnut Photos",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Gumnut Photos helps users search and browse their private photo libraries, organize photos by albums and people, update photo metadata, and create photo books and other keepsakes. Gumnut provides a secure and privacy-sensitive way for you to use agents to curate, manage, and create with your personal or company photos.",
   "author": {
     "name": "Gumnut Labs",
